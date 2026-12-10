@@ -1,0 +1,246 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: "Certified Multi-Radius Lower Bound for Bloch's Constant (B >= 0.44841271)"
+  description: >-
+    Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional, pure-kernel lower
+    bound on Bloch's constant B, the supremum of radii r such that every holomorphic function f
+    on the open unit disk D = ball(0, 1) with f'(0) = 1 maps some open subdomain S subset D
+    injectively onto an open disk ball(x, r). We prove B >= 44841271 / 100000000 = 0.44841271,
+    hence B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 > sqrt(3) / 4 + 153 / 10000. This
+    strictly improves the classical and recent lower bounds of Ahlfors (1938, sqrt(3) / 4),
+    Bonk (1990, sqrt(3) / 4 + 10^-14), Chen and Gauthier (1996, sqrt(3) / 4 + 2 * 10^-4), and
+    Wikstrom (August 2026, arXiv:2608.17660, sqrt(3) / 4 + 0.0153), and settles the Chen-Gauthier
+    lower-bound target recorded in google-deepmind/formal-conjectures
+    (FormalConjectures/Wikipedia/Bloch.lean), whose definition of blochConstant this repository
+    matches character-for-character. This package establishes lower bounds on Bloch's constant B
+    only and does not claim any bound on Landau's constant L.
+    The proof combines: (1) a normal-family-free hyperbolic reduction to Bloch-normalized
+    derivatives f = G' satisfying (1 - |z|^2)|f(z)| <= 1 with Klein-four rotation/conjugation
+    normalization a_2(G') = -r_2 (r_2 in [0, 1]) and a_3(G') = u_3 + i v_3 (u_3, v_3 >= 0),
+    together with a first-principles proof of Bonk's 1990 sharp real-part distortion theorem on
+    |z| < 1 / sqrt(3) and Ahlfors's bound sqrt(3) / 4 <= B; (2) 2^160-scaled biased-Nat dual
+    linear-programming certificates with analytic Cauchy tail bounds beyond truncation degree
+    K = 220 certifying |a_3(G')| <= 33 / 10, radial positivity slice chains Re G'(z) > 0 beyond
+    Bonk's radius 1 / sqrt(3), and affine radial-integral minorants; and (3) a four-strip
+    multi-radius partition over |a_3(G')| in [0, 33 / 10] comprising closed-form analytic center
+    shifts on the inner strip (|a_3| <= 11 / 50, r = 1467 / 2500) and low-mid strip
+    (|a_3| in (11 / 50, 9 / 20], r = 5841 / 10000), and 2^40-scaled 3D primal branch-and-bound
+    trees with 8-octant Chebyshev unit-circle arc covers on the high-mid strip
+    (|a_3| in (9 / 20, 39 / 50], r = 2904 / 5000; 1,435 3D boxes, 66,839 arc leaves) and outer
+    strip (|a_3| in (39 / 50, 33 / 10], r = 28867513 / 50000000 < 1 / sqrt(3); 583 3D boxes,
+    30,015 arc leaves), totaling 2,018 3D parameter boxes across the entire proof.
+    All 4 headline theorems in Challenge.lean are proved unconditionally in Lean 4.35.0 with zero
+    sorry outside Challenge.lean, zero native_decide, and only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound).
+  authors:
+    - Toru Tanaka
+  responsible_maintainers:
+    - Toru Tanaka
+  license: MIT
+classification:
+  arxiv:
+    - math.CV
+  msc2020:
+    - "30C25"
+    - "30C55"
+    - "30C80"
+    - "30C50"
+    - "30-04"
+sources:
+  - title: >-
+      Certified Multi-Radius Lower Bound B >= 0.44841271 for Bloch's Constant via Dual-LP
+      Minorants and Kernel-Checked Four-Strip Branch-and-Bound
+    type: original-proof
+    relationship: other
+    note: >-
+      Self-contained Lean 4.35.0 formalization establishing B >= 44841271 / 100000000 = 0.44841271
+      and B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 > sqrt(3) / 4 + 153 / 10000 via
+      normal-family-free hyperbolic reduction, first-principles Bonk distortion, degree-220
+      2^160-scaled dual-LP certificates (|a_3| <= 33 / 10, radial positivity slice chains, and
+      integral minorants), closed-form analytic center shifts on two inner strips, and 2^40-scaled
+      3D primal branch-and-bound trees (2,018 3D boxes and 96,854 Chebyshev octant-arc leaves) on
+      two outer strips, checked purely inside Lean's kernel with decide +kernel.
+  - title: "An improved lower bound for Bloch's constant"
+    type: preprint
+    id: "arxiv:2608.17660"
+    location: "arXiv:2608.17660 (August 2026), Theorem 1.1"
+    authors:
+      - Frank Wikström
+    relationship: background
+    note: >-
+      Prior best lower bound B > sqrt(3) / 4 + 0.0153 (approx 0.4483127), obtained via an
+      unformalized C++/Arb single-radius branch-and-bound computation over 11,443,518 parameter
+      boxes. Strictly exceeded here by B >= 44841271 / 100000000 > sqrt(3) / 4 + 0.0154 using
+      four integration radii and 2,018 kernel-checked 3D boxes.
+  - title: "On Bloch's constant"
+    type: paper
+    id: "doi:10.1007/bf02787110"
+    location: "Journal d'Analyse Mathématique 69 (1996), 275-291"
+    authors:
+      - Huaihui Chen
+      - Paul M. Gauthier
+    relationship: background
+    note: >-
+      Established B >= sqrt(3) / 4 + 2 * 10^-4, recorded as an open formalization target in
+      google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean) and proved here
+      as BlochConstantLowerBound.blochConstant_lower_bound.
+  - title: "On Bloch's Constant"
+    type: paper
+    id: "doi:10.2307/2047734"
+    location: "Proceedings of the American Mathematical Society 110 (1990), 889-894"
+    authors:
+      - Mario Bonk
+    relationship: background
+    note: >-
+      Proved the sharp real-part distortion inequality Re f(z) >= (1 - sqrt(3)|z|) /
+      (1 - |z|/sqrt(3))^3 for normalized Bloch derivatives on |z| < 1 / sqrt(3), yielding
+      B > sqrt(3) / 4 + 10^-14. Formalized from first principles in BonkDistortion.lean and used
+      directly to certify Re G'(z) > 0 on the outer strip.
+  - title: "An Extension of Schwarz's Lemma"
+    type: paper
+    id: "doi:10.2307/1990065"
+    location: "Transactions of the American Mathematical Society 43 (1938), 359-364"
+    authors:
+      - Lars V. Ahlfors
+    relationship: background
+    note: >-
+      Proved the classical lower bound B >= sqrt(3) / 4 via the Ahlfors-Schwarz lemma; also
+      obtained internally in HyperbolicReduction.lean (ahlfors_bloch_lower_bound) by integrating
+      Bonk's distortion inequality.
+  - title: "Über die Blochsche Konstante"
+    type: paper
+    id: "doi:10.1007/bf01160101"
+    location: "Mathematische Zeitschrift 42 (1937), 671-673"
+    authors:
+      - Lars V. Ahlfors
+      - Helmut Grunsky
+    relationship: background
+    note: >-
+      Proved the classical upper bound B <= Gamma(1/3) Gamma(11/12) / (sqrt(1 + sqrt(3))
+      Gamma(1/4)) approx 0.47186165345 and conjectured equality; out of scope for this lower-bound
+      formalization.
+  - title: "The Bloch constant is strictly smaller than the Ahlfors--Grunsky value"
+    type: preprint
+    id: "arxiv:2610.16808"
+    location: "arXiv:2610.16808 (October 2026)"
+    authors:
+      - Teng Zhang
+    relationship: background
+    note: >-
+      Disproved the 1937 Ahlfors-Grunsky upper-bound conjecture by showing B < A_AG - 1.3 * 10^-9;
+      cited for current upper-bound context only and out of scope for this formalization.
+  - title: "Über die Blochsche Konstante und zwei verwandte Weltkonstanten"
+    type: paper
+    id: "doi:10.1007/bf01187791"
+    location: "Mathematische Zeitschrift 30 (1929), 608-634"
+    authors:
+      - Edmund Landau
+    relationship: background
+    note: >-
+      Defined Bloch's constant B alongside Landau's constant L and related universal constants;
+      this formalization treats Bloch's constant B only and does not claim bounds on L.
+  - title: "Les théorèmes de M. Valiron sur les fonctions entières et la théorie de l'uniformisation"
+    type: paper
+    id: "doi:10.5802/afst.335"
+    location: "Annales de la Faculté des sciences de Toulouse : Mathématiques 17 (1925), 1-22"
+    authors:
+      - André Bloch
+    relationship: background
+    note: >-
+      Original proof of Bloch's theorem establishing that every holomorphic map on the unit disk
+      with f'(0) = 1 contains an univalent schlicht disk of universal positive radius.
+status:
+  scope: >-
+    Complete sorry-free, unconditional Lean 4.35.0 formalization of all 4 headline lower-bound
+    theorems for Bloch's constant B in Challenge.lean using only the three standard Lean axioms
+    (propext, Classical.choice, Quot.sound), zero native_decide, zero external unproved
+    hypotheses, and zero sorries outside Challenge.lean. All finite computational certificates
+    (the degree-220 Cauchy tail table, the universal |a_3| <= 33 / 10 dual-LP certificate, 8
+    radial positivity slice-chain shards, 16 integral-minorant shards, 2 analytic-strip bounds,
+    and 2 3D primal branch-and-bound trees totaling 2,018 3D boxes and 96,854 Chebyshev octant-arc
+    leaves) are checked strictly inside Lean's kernel via decide +kernel. This package establishes
+    lower bounds on Bloch's constant B only; it does not claim any bound on Landau's constant L,
+    the univalent Bloch constant B_u, the locally univalent Bloch constant B_infty, or upper
+    bounds on B (Ahlfors-Grunsky 1937, Zhang 2026).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Agentic LLM workflows under human supervision by Toru Tanaka materially contributed to all
+        stages: (1) mathematical design of the four-strip multi-radius reduction, dual-LP minorant
+        formulation, and 3D primal branch-and-bound certificate architecture, external synthesis of
+        the dual-LP row weights and primal/arc certificate trees, and Lean 4.35.0 formalization of
+        all analytic and certificate-checking modules; (2) verification of mathematical soundness,
+        definition fidelity against FormalConjectures/Wikipedia/Bloch.lean, and trust boundary; and
+        (3) an Antigravity agent session packaging the standalone Palomar Comparator repository,
+        verifying live Crossref/arXiv bibliography metadata and Palomar taxonomies, and running the
+        deterministic hygiene audit, remote Lean 4.35.0 build, axiom check, zero-_private Challenge
+        check, direct and renamed-module Palomar Comparator checks, and GitHub Actions preflight.
+  notes: >-
+    Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
+    and check that all 4 theorem declarations in Solution.lean match Challenge.lean using only the
+    permitted standard axioms (propext, Classical.choice, Quot.sound). Prior literature bounds
+    (Ahlfors 1938, Bonk 1990, Chen-Gauthier 1996, Wikstrom 2026, Zhang 2026) are bibliographic
+    context and not verified by Lean's kernel, although Bonk's 1990 distortion inequality and
+    Ahlfors's sqrt(3) / 4 lower bound are also formally proved from first principles internally.
+fidelity:
+  divergences: >-
+    All 4 headline theorems are completely unconditional with zero external assumptions, and three
+    modeling choices are disclosed explicitly for reviewers:
+    (1) Exact definition of Bloch's constant: blochConstant is defined via Mathlib's Real.sSup
+    over radii B such that every holomorphic function f : C -> C on Metric.ball (0 : C) 1 with
+    deriv f 0 = 1 maps some open subset S subset ball 0 1 injectively onto ball x B. This matches
+    google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean)
+    character-for-character. Because Real.sSup in Mathlib returns 0 on empty or unbounded-above
+    sets, proving 44841271 / 100000000 <= blochConstant automatically rules out vacuity or
+    unboundedness of the supremum set (and Definitions.lean additionally proves 0 <= blochConstant
+    and blochConstant <= 1 via the identity map).
+    (2) Bloch's constant only (no Landau's constant claim): this standalone repository defines and
+    bounds only Bloch's constant B. Although B <= L holds trivially in complex analysis, this
+    package does not define Landau's constant L and makes no formal claim about L (for which much
+    larger lower bounds above 1/2 are known).
+    (3) Pure-kernel computational certificates: all dual-LP certificates (2^160-scaled biased Nat
+    arithmetic with truncation degree K = 220) and 3D/octant branch-and-bound trees (2^40-scaled
+    Int interval arithmetic) are replayed strictly inside Lean's kernel via decide +kernel with
+    zero native_decide.
+review:
+  status: agent-reviewed
+  reviewers:
+    - "Live Palomar Registry duplicate search (2026-12-10), live Crossref/arXiv bibliographic verification, and deterministic repository hygiene audit (not kernel-verified)"
+    - "Mechanical Lean 4.35.0 kernel build, #print axioms check, zero-_private Challenge check, direct and renamed-module Palomar Comparator verification, and GitHub Actions PalomarSubmission full preflight on all 4 theorems"
+  notes: >-
+    No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
+    the workflow as responsible author and maintainer. A live Palomar Registry check on
+    2026-12-10 found no prior formalization of Bloch's constant or lower bounds on Bloch's
+    constant in the registry.
+alignment:
+  namespace: BlochConstantLowerBound
+  statements:
+    - source: "Certified rational lower bound for Bloch's constant: B >= 44841271 / 100000000 = 0.44841271"
+      lean: "BlochConstantLowerBound.blochConstant_ge_rational"
+      module: Challenge
+      status: proved
+      note: "Main headline theorem assembled from the normal-family-free hyperbolic/Klein-four reduction, universal |a_3| <= 33 / 10 dual-LP bound, and four-strip multi-radius certificate suite."
+    - source: "Improved radical lower bound for Bloch's constant: B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154"
+      lean: "BlochConstantLowerBound.blochConstant_lower_bound_improved"
+      module: Challenge
+      status: proved
+      note: "Immediate algebraic consequence of blochConstant_ge_rational since sqrt(3) / 4 + 0.0154 < 0.44841271."
+    - source: "Strict improvement over Wikstrom's August 2026 lower bound (arXiv:2608.17660, Theorem 1.1): B > sqrt(3) / 4 + 153 / 10000 = sqrt(3) / 4 + 0.0153"
+      lean: "BlochConstantLowerBound.blochConstant_gt_wikstrom_2026"
+      module: Challenge
+      status: proved
+      note: "Strictly beats Wikstrom's unformalized C++/Arb bound sqrt(3) / 4 + 0.0153."
+    - source: "Chen-Gauthier (1996) lower bound target from FormalConjectures/Wikipedia/Bloch.lean: B >= sqrt(3) / 4 + 2 * 10^-4"
+      lean: "BlochConstantLowerBound.blochConstant_lower_bound"
+      module: Challenge
+      status: proved
+      note: "Matches the exact theorem statement and blochConstant definition in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean)."
+acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
