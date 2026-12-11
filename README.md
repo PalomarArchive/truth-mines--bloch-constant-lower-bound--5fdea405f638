@@ -20,10 +20,10 @@ All four headline theorems in [`Challenge.lean`](Challenge.lean) are proved unco
 
 | Theorem (`BlochConstantLowerBound.*`) | Statement | Significance |
 | --- | --- | --- |
-| `blochConstant_ge_rational` | `(44841271 : ℝ) / 100000000 ≤ blochConstant` | Sharpest certified rational lower bound $\mathcal{B} \ge 0.44841271$ |
-| `blochConstant_lower_bound_improved` | `Real.sqrt 3 / 4 + (77 : ℝ) / 5000 ≤ blochConstant` | Radical form $\mathcal{B} \ge \frac{\sqrt{3}}{4} + 0.0154$ |
-| `blochConstant_gt_wikstrom_2026` | `Real.sqrt 3 / 4 + (153 : ℝ) / 10000 < blochConstant` | Strictly exceeds Wikström's August 2026 lower bound (`arXiv:2608.17660`) |
-| `blochConstant_lower_bound` | `Real.sqrt 3 / 4 + 2 * (10 : ℝ) ^ (-4 : ℤ) ≤ blochConstant` | Settles the Chen–Gauthier (1996) target in `FormalConjectures/Wikipedia/Bloch.lean` |
+| `blochConstant_ge_rational` | `(44841271 : ℝ) / 100000000 ≤ blochConstant` | Original certified rational lower bound $\mathcal{B} \ge 0.44841271$ (exceeding Wikström's cited bound $\frac{\sqrt{3}}{4} + 0.0153 \approx 0.44831270189$ by $\approx 1.00008 \times 10^{-4}$) |
+| `blochConstant_lower_bound_improved` | `Real.sqrt 3 / 4 + (77 : ℝ) / 5000 ≤ blochConstant` | Radical-form corollary $\mathcal{B} \ge \frac{\sqrt{3}}{4} + 0.0154$ (exceeding Wikström's cited bound by exactly $10^{-4}$) |
+| `blochConstant_gt_wikstrom_2026` | `Real.sqrt 3 / 4 + (153 : ℝ) / 10000 < blochConstant` | Strict numerical comparison against Wikström's cited August 2026 bound (`arXiv:2608.17660`, Theorem 1.1) |
+| `blochConstant_lower_bound` | `Real.sqrt 3 / 4 + 2 * (10 : ℝ) ^ (-4 : ℤ) ≤ blochConstant` | Independently proves the Chen–Gauthier (1996) bound as a corollary, settling the target in `FormalConjectures/Wikipedia/Bloch.lean` |
 
 ## Literature Context
 
@@ -34,8 +34,8 @@ Selected lower bounds on $\mathcal{B}$:
 * **Ahlfors (1938)**: $\mathcal{B} \ge \frac{\sqrt{3}}{4} \approx 0.43301270189$ (also proved internally in [`BlochConstantLowerBound/HyperbolicReduction.lean`](BlochConstantLowerBound/HyperbolicReduction.lean) as `ahlfors_bloch_lower_bound`).
 * **Bonk (1990)**: sharp real-part distortion inequality $\operatorname{Re} f'(z) \ge \frac{1 - \sqrt{3}\|z\|}{(1 - \|z\|/\sqrt{3})^3}$ for Bloch-normalized derivatives on $\|z\| < 1/\sqrt{3}$ (proved from first principles in [`BlochConstantLowerBound/BonkDistortion.lean`](BlochConstantLowerBound/BonkDistortion.lean)), giving $\mathcal{B} > \frac{\sqrt{3}}{4} + 10^{-14}$.
 * **Chen and Gauthier (1996)**: $\mathcal{B} \ge \frac{\sqrt{3}}{4} + 2 \times 10^{-4}$.
-* **Wikström (August 2026, `arXiv:2608.17660`)**: $\mathcal{B} > \frac{\sqrt{3}}{4} + 0.0153 \approx 0.4483127$ via an unformalized C++/Arb single-radius branch-and-bound search over $11{,}443{,}518$ parameter boxes.
-* **This formalization**: $\mathcal{B} \ge \frac{44841271}{100000000} = 0.44841271 > \frac{\sqrt{3}}{4} + 0.0154$, verified purely inside Lean 4's kernel using four integration radii and $2{,}018$ three-dimensional parameter boxes.
+* **Wikström (August 2026, `arXiv:2608.17660`, Theorem 1.1)**: $\mathcal{B} \ge \frac{\sqrt{3}}{4} + 0.0153 \approx 0.44831270189$ via an unformalized Python/Arb two-radius dual-LP and branch-and-bound computation certifying $11{,}443{,}518$ terminal boxes across 24 sectors in the away branch.
+* **This formalization**: $\mathcal{B} \ge \frac{44841271}{100000000} = 0.44841271 > \frac{\sqrt{3}}{4} + \frac{77}{5000} = \frac{\sqrt{3}}{4} + 0.0154$, verified purely inside Lean 4's kernel using four integration radii and $2{,}018$ three-dimensional parameter boxes. Numerically, $0.44841271$ exceeds Wikström's cited bound $\frac{\sqrt{3}}{4} + 0.0153$ by approximately $1.00008 \times 10^{-4}$ (and $\frac{\sqrt{3}}{4} + 0.0154$ exceeds it by exactly $10^{-4}$). No exhaustive literature search beyond the cited benchmarks has been performed, so broader literature-wide priority or ranking beyond these cited bounds is unknown.
 
 For upper-bound context (out of scope here), Ahlfors and Grunsky (1937) proved $\mathcal{B} \le \frac{\Gamma(1/3)\Gamma(11/12)}{\sqrt{1+\sqrt{3}}\,\Gamma(1/4)} \approx 0.47186165345$ and conjectured equality; Teng Zhang (October 2026, `arXiv:2610.16808`) disproved equality by constructing a map with $\mathcal{B} < A_{\mathrm{AG}} - 1.3 \times 10^{-9}$.
 
@@ -87,6 +87,13 @@ With Lean 4.35.0's built-in Palomar Comparator (`bwrap` required):
 ```bash
 lake comparator --config comparator.json
 ```
+
+## Provenance, Authorship, Automation, and License
+
+* **Provenance and original contribution**: Because the selected Comparator configuration (`comparator.json`) includes `BlochConstantLowerBound.blochConstant_lower_bound` (the Chen–Gauthier 1996 bound $\mathcal{B} \ge \frac{\sqrt{3}}{4} + 2 \times 10^{-4}$), `formalization.yaml` records `source-based` provenance with Chen and Gauthier (1996) marked `independently-proves` (derived as an algebraic corollary of the stronger bound proved here rather than by formalizing Chen and Gauthier's proof). Separately, the stronger certified rational bound `blochConstant_ge_rational` ($\mathcal{B} \ge \frac{44841271}{100000000} = 0.44841271$), together with its radical corollary `blochConstant_lower_bound_improved` ($\mathcal{B} \ge \frac{\sqrt{3}}{4} + \frac{77}{5000}$) and the strict numerical comparison `blochConstant_gt_wikstrom_2026` ($\mathcal{B} > \frac{\sqrt{3}}{4} + \frac{153}{10000}$), is the original mathematical contribution first presented in this formalization.
+* **Relation to prior formalizations**: This repository matches the `blochConstant` definition and the `blochConstant_lower_bound` statement in `google-deepmind/formal-conjectures` (`FormalConjectures/Wikipedia/Bloch.lean`, where both the Chen–Gauthier and Wikström bounds appear as unproved `sorry` targets), without importing `formal-conjectures`. A live Palomar Registry check on 2026-12-10 found no prior registered formalization of Bloch's constant or lower bounds on Bloch's constant.
+* **Authorship, responsible maintainership, AI automation, and review**: Toru Tanaka is the responsible human author and maintainer who supervised this project (`project.authors` and `project.responsible_maintainers` in `formalization.yaml` list only the responsible human author/maintainer, following Palomar policy and the Leiden Declaration). Agentic LLM workflows under Toru Tanaka's human supervision materially contributed to all stages: mathematical design of the four-strip multi-radius reduction, dual-LP minorant formulation, and 3D primal branch-and-bound certificate architecture; external synthesis of the dual-LP row weights and primal/arc certificate trees; Lean 4.35.0 formalization of all analytic and certificate-checking modules; verification of mathematical soundness, definition fidelity, and trust boundary; and standalone Palomar packaging, bibliographic verification, and mechanical preflight checks (see `automation` and `review` in [`formalization.yaml`](formalization.yaml)). Every formal Lean proof and finite certificate is checked unconditionally by Lean 4.35.0's kernel and Palomar Comparator using only `[propext, Classical.choice, Quot.sound]`; no independent human mathematical peer review has been performed yet.
+* **License**: Released under the MIT License ([`LICENSE`](LICENSE)), matching `project.license: MIT` in [`formalization.yaml`](formalization.yaml).
 
 ## References
 

@@ -6,15 +6,25 @@ project:
     Standalone Lean 4.35.0 formalization over Mathlib proving an unconditional, pure-kernel lower
     bound on Bloch's constant B, the supremum of radii r such that every holomorphic function f
     on the open unit disk D = ball(0, 1) with f'(0) = 1 maps some open subdomain S subset D
-    injectively onto an open disk ball(x, r). We prove B >= 44841271 / 100000000 = 0.44841271,
-    hence B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 > sqrt(3) / 4 + 153 / 10000. This
-    strictly improves the classical and recent lower bounds of Ahlfors (1938, sqrt(3) / 4),
-    Bonk (1990, sqrt(3) / 4 + 10^-14), Chen and Gauthier (1996, sqrt(3) / 4 + 2 * 10^-4), and
-    Wikstrom (August 2026, arXiv:2608.17660, sqrt(3) / 4 + 0.0153), and settles the Chen-Gauthier
-    lower-bound target recorded in google-deepmind/formal-conjectures
-    (FormalConjectures/Wikipedia/Bloch.lean), whose definition of blochConstant this repository
-    matches character-for-character. This package establishes lower bounds on Bloch's constant B
-    only and does not claim any bound on Landau's constant L.
+    injectively onto an open disk ball(x, r). As the original mathematical contribution first
+    presented in this formalization, we prove the certified rational lower bound
+    B >= 44841271 / 100000000 = 0.44841271 (blochConstant_ge_rational), together with its radical
+    corollary B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154
+    (blochConstant_lower_bound_improved) and the strict numerical comparison
+    B > sqrt(3) / 4 + 153 / 10000 (blochConstant_gt_wikstrom_2026). Numerically, 0.44841271
+    exceeds Wikstrom's cited August 2026 lower bound sqrt(3) / 4 + 0.0153 approx 0.44831270189
+    (arXiv:2608.17660, Theorem 1.1) by approximately 1.00008 * 10^-4 (and sqrt(3) / 4 + 0.0154
+    exceeds it by exactly 10^-4), and also exceeds the cited lower bounds of Ahlfors (1938,
+    sqrt(3) / 4), Bonk (1990, sqrt(3) / 4 + 10^-14), and Chen and Gauthier (1996,
+    sqrt(3) / 4 + 2 * 10^-4); broader literature-wide priority beyond these cited benchmarks has
+    not been established by an exhaustive literature search and is unknown. Because the Comparator
+    selection also includes BlochConstantLowerBound.blochConstant_lower_bound (the Chen-Gauthier
+    1996 bound B >= sqrt(3) / 4 + 2 * 10^-4, matching the unproved target statement and
+    blochConstant definition in google-deepmind/formal-conjectures,
+    FormalConjectures/Wikipedia/Bloch.lean), proved independently here as a corollary of the
+    stronger rational bound, the structured provenance in sources is source-based with Chen and
+    Gauthier (1996) marked independently-proves. This package establishes lower bounds on Bloch's
+    constant B only and does not claim any bound on Landau's constant L.
     The proof combines: (1) a normal-family-free hyperbolic reduction to Bloch-normalized
     derivatives f = G' satisfying (1 - |z|^2)|f(z)| <= 1 with Klein-four rotation/conjugation
     normalization a_2(G') = -r_2 (r_2 in [0, 1]) and a_3(G') = u_3 + i v_3 (u_3, v_3 >= 0),
@@ -48,31 +58,6 @@ classification:
     - "30C50"
     - "30-04"
 sources:
-  - title: >-
-      Certified Multi-Radius Lower Bound B >= 0.44841271 for Bloch's Constant via Dual-LP
-      Minorants and Kernel-Checked Four-Strip Branch-and-Bound
-    type: original-proof
-    relationship: other
-    note: >-
-      Self-contained Lean 4.35.0 formalization establishing B >= 44841271 / 100000000 = 0.44841271
-      and B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 > sqrt(3) / 4 + 153 / 10000 via
-      normal-family-free hyperbolic reduction, first-principles Bonk distortion, degree-220
-      2^160-scaled dual-LP certificates (|a_3| <= 33 / 10, radial positivity slice chains, and
-      integral minorants), closed-form analytic center shifts on two inner strips, and 2^40-scaled
-      3D primal branch-and-bound trees (2,018 3D boxes and 96,854 Chebyshev octant-arc leaves) on
-      two outer strips, checked purely inside Lean's kernel with decide +kernel.
-  - title: "An improved lower bound for Bloch's constant"
-    type: preprint
-    id: "arxiv:2608.17660"
-    location: "arXiv:2608.17660 (August 2026), Theorem 1.1"
-    authors:
-      - Frank Wikström
-    relationship: background
-    note: >-
-      Prior best lower bound B > sqrt(3) / 4 + 0.0153 (approx 0.4483127), obtained via an
-      unformalized C++/Arb single-radius branch-and-bound computation over 11,443,518 parameter
-      boxes. Strictly exceeded here by B >= 44841271 / 100000000 > sqrt(3) / 4 + 0.0154 using
-      four integration radii and 2,018 kernel-checked 3D boxes.
   - title: "On Bloch's constant"
     type: paper
     id: "doi:10.1007/bf02787110"
@@ -80,11 +65,36 @@ sources:
     authors:
       - Huaihui Chen
       - Paul M. Gauthier
+    relationship: independently-proves
+    note: >-
+      Established B >= sqrt(3) / 4 + 2 * 10^-4, recorded as an unproved formalization target in
+      google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean). Selected here
+      as BlochConstantLowerBound.blochConstant_lower_bound and proved independently as an
+      algebraic corollary of this formalization's original stronger rational lower bound
+      B >= 44841271 / 100000000 = 0.44841271 (BlochConstantLowerBound.blochConstant_ge_rational),
+      rather than by formalizing Chen and Gauthier's proof. Because the selected Comparator
+      declarations include this published bound, the structured provenance is source-based; the
+      stronger certified rational bound B >= 44841271 / 100000000 (along with its radical
+      corollary B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 and the strict comparison
+      B > sqrt(3) / 4 + 153 / 10000) is the original mathematical contribution first presented in
+      this formalization.
+  - title: "An improved lower bound for Bloch's constant"
+    type: paper
+    id: "arxiv:2608.17660"
+    location: "arXiv:2608.17660 (August 2026 preprint), Theorem 1.1"
+    authors:
+      - Frank Wikström
     relationship: background
     note: >-
-      Established B >= sqrt(3) / 4 + 2 * 10^-4, recorded as an open formalization target in
-      google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean) and proved here
-      as BlochConstantLowerBound.blochConstant_lower_bound.
+      Cited recent benchmark establishing B >= sqrt(3) / 4 + 0.0153 (approx 0.44831270189) via an
+      unformalized Python/Arb two-radius dual-LP and branch-and-bound computation certifying
+      11,443,518 terminal boxes across 24 sectors in the away branch. Numerically, this
+      formalization's original bound B >= 44841271 / 100000000 = 0.44841271 exceeds Wikstrom's
+      cited bound by approximately 1.00008 * 10^-4 (and the radical corollary
+      B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154 exceeds it by exactly 10^-4, with
+      strict inequality recorded in BlochConstantLowerBound.blochConstant_gt_wikstrom_2026), using
+      four integration radii and 2,018 kernel-checked 3D boxes. No literature-wide ranking beyond
+      the cited benchmarks is claimed; broader literature-wide priority is unknown.
   - title: "On Bloch's Constant"
     type: paper
     id: "doi:10.2307/2047734"
@@ -121,9 +131,9 @@ sources:
       Gamma(1/4)) approx 0.47186165345 and conjectured equality; out of scope for this lower-bound
       formalization.
   - title: "The Bloch constant is strictly smaller than the Ahlfors--Grunsky value"
-    type: preprint
+    type: paper
     id: "arxiv:2610.16808"
-    location: "arXiv:2610.16808 (October 2026)"
+    location: "arXiv:2610.16808 (October 2026 preprint)"
     authors:
       - Teng Zhang
     relationship: background
@@ -150,6 +160,15 @@ sources:
     note: >-
       Original proof of Bloch's theorem establishing that every holomorphic map on the unit disk
       with f'(0) = 1 contains an univalent schlicht disk of universal positive radius.
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/Wikipedia/Bloch.lean"
+    relationship: other
+    note: >-
+      Statement-only Lean formalization benchmark recording the definition blochConstant and
+      unproved sorry-placeholder targets blochConstant_lower_bound (Chen-Gauthier 1996) and
+      blochConstant_lower_bound_wikstrom (Wikstrom 2026). This repository matches its
+      blochConstant definition character-for-character and proves blochConstant_lower_bound (along
+      with stronger lower bounds) independently without importing formal-conjectures.
 status:
   scope: >-
     Complete sorry-free, unconditional Lean 4.35.0 formalization of all 4 headline lower-bound
@@ -179,11 +198,15 @@ automation:
         the dual-LP row weights and primal/arc certificate trees, and Lean 4.35.0 formalization of
         all analytic and certificate-checking modules; (2) verification of mathematical soundness,
         definition fidelity against FormalConjectures/Wikipedia/Bloch.lean, and trust boundary; and
-        (3) an Antigravity agent session packaging the standalone Palomar Comparator repository,
-        verifying live Crossref/arXiv bibliography metadata and Palomar taxonomies, and running the
-        deterministic hygiene audit, remote Lean 4.35.0 build, axiom check, zero-_private Challenge
-        check, direct and renamed-module Palomar Comparator checks, and GitHub Actions preflight.
+        (3) Antigravity agent sessions packaging and maintaining the standalone Palomar Comparator
+        repository, verifying live Crossref/arXiv bibliography metadata and Palomar taxonomies, and
+        running the deterministic hygiene audit, Lean 4.35.0 build, axiom check, zero-_private
+        Challenge check, direct and renamed-module Palomar Comparator checks, and GitHub Actions
+        preflight.
   notes: >-
+    Toru Tanaka is the responsible human author and maintainer who supervised the agentic LLM
+    workflows; per Palomar policy and the Leiden Declaration, automated systems are disclosed here
+    and in README.md rather than listed in project.authors or project.responsible_maintainers.
     Lean's kernel (Lean 4.35.0) and Palomar Comparator mechanically verify every formal Lean proof
     and check that all 4 theorem declarations in Solution.lean match Challenge.lean using only the
     permitted standard axioms (propext, Classical.choice, Quot.sound). Prior literature bounds
@@ -217,30 +240,31 @@ review:
     - "Mechanical Lean 4.35.0 kernel build, #print axioms check, zero-_private Challenge check, direct and renamed-module Palomar Comparator verification, and GitHub Actions PalomarSubmission full preflight on all 4 theorems"
   notes: >-
     No independent human mathematical peer review has been performed yet; Toru Tanaka supervised
-    the workflow as responsible author and maintainer. A live Palomar Registry check on
+    the workflow as responsible human author and maintainer. A live Palomar Registry check on
     2026-12-10 found no prior formalization of Bloch's constant or lower bounds on Bloch's
-    constant in the registry.
+    constant in the registry. No exhaustive literature search beyond the cited benchmarks has been
+    performed, so broader literature-wide priority is unknown.
 alignment:
   namespace: BlochConstantLowerBound
   statements:
-    - source: "Certified rational lower bound for Bloch's constant: B >= 44841271 / 100000000 = 0.44841271"
+    - source: "Original certified rational lower bound for Bloch's constant: B >= 44841271 / 100000000 = 0.44841271"
       lean: "BlochConstantLowerBound.blochConstant_ge_rational"
       module: Challenge
       status: proved
-      note: "Main headline theorem assembled from the normal-family-free hyperbolic/Klein-four reduction, universal |a_3| <= 33 / 10 dual-LP bound, and four-strip multi-radius certificate suite."
-    - source: "Improved radical lower bound for Bloch's constant: B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154"
+      note: "Original mathematical contribution first presented in this formalization, assembled from the normal-family-free hyperbolic/Klein-four reduction, universal |a_3| <= 33 / 10 dual-LP bound, and four-strip multi-radius certificate suite. Numerically exceeds Wikstrom's cited August 2026 bound (sqrt(3) / 4 + 0.0153 approx 0.44831270189) by approximately 1.00008 * 10^-4."
+    - source: "Original radical-form lower bound corollary for Bloch's constant: B >= sqrt(3) / 4 + 77 / 5000 = sqrt(3) / 4 + 0.0154"
       lean: "BlochConstantLowerBound.blochConstant_lower_bound_improved"
       module: Challenge
       status: proved
-      note: "Immediate algebraic consequence of blochConstant_ge_rational since sqrt(3) / 4 + 0.0154 < 0.44841271."
-    - source: "Strict improvement over Wikstrom's August 2026 lower bound (arXiv:2608.17660, Theorem 1.1): B > sqrt(3) / 4 + 153 / 10000 = sqrt(3) / 4 + 0.0153"
+      note: "Immediate algebraic consequence of blochConstant_ge_rational since sqrt(3) / 4 + 0.0154 < 0.44841271; exceeds Wikstrom's cited bound sqrt(3) / 4 + 0.0153 by exactly 10^-4."
+    - source: "Strict numerical comparison against Wikstrom's cited August 2026 lower bound (arXiv:2608.17660, Theorem 1.1): B > sqrt(3) / 4 + 153 / 10000 = sqrt(3) / 4 + 0.0153"
       lean: "BlochConstantLowerBound.blochConstant_gt_wikstrom_2026"
       module: Challenge
       status: proved
-      note: "Strictly beats Wikstrom's unformalized C++/Arb bound sqrt(3) / 4 + 0.0153."
-    - source: "Chen-Gauthier (1996) lower bound target from FormalConjectures/Wikipedia/Bloch.lean: B >= sqrt(3) / 4 + 2 * 10^-4"
+      note: "Immediate consequence of blochConstant_ge_rational strictly exceeding Wikstrom's cited unformalized Python/Arb two-radius bound B >= sqrt(3) / 4 + 0.0153."
+    - source: "Chen-Gauthier (1996, doi:10.1007/bf02787110) lower bound B >= sqrt(3) / 4 + 2 * 10^-4 (target in FormalConjectures/Wikipedia/Bloch.lean)"
       lean: "BlochConstantLowerBound.blochConstant_lower_bound"
       module: Challenge
       status: proved
-      note: "Matches the exact theorem statement and blochConstant definition in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean)."
+      note: "Independently proves the Chen-Gauthier (1996) bound as an algebraic corollary of blochConstant_ge_rational (recorded as relationship: independently-proves in sources), matching the exact theorem statement and blochConstant definition in google-deepmind/formal-conjectures (FormalConjectures/Wikipedia/Bloch.lean)."
 acknowledgements: "Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator)."
